@@ -1,13 +1,13 @@
 # bitStitch!
 Turn any image into a row-by-row crochet pixel art pattern!
 
-#backend
+# backend
 pattern generation and api using python
 
-#frontend 
+# frontend 
 web app using react
 
-#docs
+# docs
  for notes such as features
 
 In progress...
