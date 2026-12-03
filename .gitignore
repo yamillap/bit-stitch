@@ -160,3 +160,7 @@ vite.config.ts.timestamp-*
 .venv/
 __pycache__/
 *.pyc
+
+backend/test_image/*_preview.png
+backend/test_image/spiderman.png
+backend/test_image/*_pattern.txt
