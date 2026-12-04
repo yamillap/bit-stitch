@@ -90,25 +90,29 @@ def rgb_to_name(rgb):
 
 
 def build_grid(image):
-    """Turn the image into a list of color names plus a grid of color numbers.
-    Shades that get the same name are merged into one color."""
+    """Turn the image into color names, a hex color for each name, and a grid
+    of color numbers. Shades that get the same name are merged into one color."""
     name_counts = {}
     name_of = {}
+    best = {}  # name -> (count, color) of the most-used shade with that name
     for count, color in image.getcolors():
         name = rgb_to_name(color)
         name_of[color] = name
         name_counts[name] = name_counts.get(name, 0) + count
+        if name not in best or count > best[name][0]:
+            best[name] = (count, color)
 
     # Most-used color first
     names = sorted(name_counts, key=name_counts.get, reverse=True)
     index_of = {name: i for i, name in enumerate(names)}
+    hexes = ["#%02x%02x%02x" % best[name][1] for name in names]
 
     grid = []
     for y in range(image.height):
         grid.append(
             [index_of[name_of[image.getpixel((x, y))]] for x in range(image.width)]
         )
-    return names, grid
+    return names, hexes, grid
 
 
 def make_instructions(grid, names, stitch="sc"):
@@ -176,13 +180,19 @@ def format_pattern(names, grid, instructions, stitch="sc"):
 
 
 def generate_pattern(path, grid_width, num_colors=6, stitch="sc"):
-    """Everything in one call: image in, pattern text and preview image out."""
+    """Everything in one call: image in, pattern text, colors, grid and preview out."""
     small = load_and_shrink(path, grid_width)
     reduced = reduce_colors(small, num_colors)
-    names, grid = build_grid(reduced)
+    names, hexes, grid = build_grid(reduced)
     instructions = make_instructions(grid, names, stitch)
-    pattern = format_pattern(names, grid, instructions, stitch)
-    return pattern, reduced
+    return {
+        "pattern": format_pattern(names, grid, instructions, stitch),
+        "colors": [{"name": n, "hex": h} for n, h in zip(names, hexes)],
+        "grid": grid,
+        "width": len(grid[0]),
+        "rows": len(grid),
+        "preview": reduced,
+    }
 
 
 if __name__ == "__main__":
@@ -193,11 +203,11 @@ if __name__ == "__main__":
     path = sys.argv[1]
     width = int(sys.argv[2]) if len(sys.argv) > 2 else 40
 
-    pattern, preview = generate_pattern(path, grid_width=width)
+    result = generate_pattern(path, grid_width=width)
 
     base = Path(path).with_suffix("")  # test_image/hb.png -> test_image/hb
     with open(f"{base}_pattern.txt", "w") as f:
-        f.write(pattern)
-    save_preview(preview, f"{base}_preview.png")
+        f.write(result["pattern"])
+    save_preview(result["preview"], f"{base}_preview.png")
 
-    print(pattern)
+    print(result["pattern"])

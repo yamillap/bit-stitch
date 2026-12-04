@@ -10,12 +10,12 @@ MIN_WIDTH = 10
 MAX_WIDTH = 150
 
 
-@app.route("/health")
+@app.route("/api/health")
 def health():
     return jsonify(status="ok")
 
 
-@app.route("/pattern", methods=["POST"])
+@app.route("/api/pattern", methods=["POST"])
 def pattern():
     if "image" not in request.files:
         return jsonify(error="No image uploaded"), 400
@@ -29,11 +29,17 @@ def pattern():
         return jsonify(error=f"Width must be between {MIN_WIDTH} and {MAX_WIDTH}"), 400
 
     try:
-        text, _preview = generate_pattern(request.files["image"], grid_width=width)
+        result = generate_pattern(request.files["image"], grid_width=width)
     except UnidentifiedImageError:
         return jsonify(error="That file isn't a valid image"), 400
 
-    return jsonify(pattern=text)
+    return jsonify(
+        pattern=result["pattern"],
+        colors=result["colors"],
+        grid=result["grid"],
+        width=result["width"],
+        rows=result["rows"],
+    )
 
 
 if __name__ == "__main__":
