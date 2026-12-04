@@ -9,7 +9,6 @@
   font-family: "Inconsolata", ui-monospace, "Cascadia Mono", monospace;
   font-weight: 700;
   color: var(--text);
-  background-color: var(--cream);
   color-scheme: light;
 }
 
@@ -24,9 +23,9 @@ body {
   min-height: 100vh;
   background:
     radial-gradient(circle at 15% 20%, var(--pink) 0%, transparent 45%),
-    radial-gradient(circle at 85% 15%, var(--green) 0%, transparent 40%),
-    radial-gradient(circle at 70% 90%, var(--pink) 0%, transparent 45%),
-    radial-gradient(circle at 10% 85%, var(--green) 0%, transparent 40%),
+    radial-gradient(circle at 85% 15%, var(--green) 20%, transparent 40%),
+    radial-gradient(circle at 70% 90%, var(--pink) 5%, transparent 45%),
+    radial-gradient(circle at 10% 85%, var(--green) 10%, transparent 40%),
     var(--cream);
   background-attachment: fixed;
 }

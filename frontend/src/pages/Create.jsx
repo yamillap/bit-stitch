@@ -1,7 +1,6 @@
 import "@fontsource/inconsolata/700.css";
 import "@fontsource/redaction-35/400.css";
 import { useState } from "react";
-import { Link } from "react-router-dom";
 import "../App.css";
 
 const MIN_WIDTH = 10;
@@ -34,7 +33,7 @@ function Create() {
   return (
           <main className="app">
       <div className="card" >
-        <Link to="/" className="back-link">← Back</Link>
+        
         
       <h1>bitStitch!</h1>
       <p className="subtitle">Turn any image into a row-by-row crochet pixel art pattern!</p>

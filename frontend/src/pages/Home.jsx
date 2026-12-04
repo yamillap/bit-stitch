@@ -1,18 +1,19 @@
 import { Link } from "react-router-dom";
 import "../App.css";
+import heroArt from "../assets/hero-art.png";
 
 const FEATURES = [
   {
-    title: "Smart Pixelation",
+    title: "Picture to Pattern",
     text: "Shrink any picture to a stitch grid. Drag the size to choose how big or detailed it gets.",
   },
   {
     title: "Color Management",
-    text: "Boil thousands of colors down to a few yarn-friendly shades with simple names.",
+    text: "Reduces thousands of colors to a few yarn-friendly shades.",
   },
   {
-    title: "Row-by-Row Instructions",
-    text: "Get a clear written pattern, with repeated rows grouped so it's quick to follow.",
+    title: "Generates Instructions",
+    text: "Get a clear written pattern with a downloadable PDF!",
   },
 ];
 
@@ -21,14 +22,17 @@ function Home() {
     <main className="app">
       <section className="hero">
         <div className="hero-text">
-          <h1>bitStitch</h1>
-          <p className="tagline">Turn any picture into a crochet pattern.</p>
+          <h1>bitStitch!</h1>
+          <p className="tagline">Turn any picture into a crochet pattern</p>
           <Link to="/create" className="button">
             Get Started
           </Link>
         </div>
-        <div className="hero-art" aria-hidden="true">
-          {/* artwork goes here later */}
+                <div className="hero-art">
+          <img
+            src={heroArt}
+            alt="Pixelated preview of an example crochet pattern"
+          />
         </div>
       </section>
 
@@ -41,11 +45,7 @@ function Home() {
         ))}
       </section>
 
-      <section className="cta">
-        <Link to="/create" className="button">
-          Start a new pattern
-        </Link>
-      </section>
+      
     </main>
   );
 }
