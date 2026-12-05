@@ -6,7 +6,7 @@ function PatternGrid({ grid, colors }) {
   const canvasRef = useRef(null);
   const rows = grid.length;
   const cols = grid[0].length;
-  const cell = Math.max(4, Math.min(16, Math.floor(560 / cols)));
+    const cell = Math.max(8, Math.min(16, Math.floor(350 / cols)));
   const widthPx = LABEL_GAP + cols * cell;
   const heightPx = rows * cell;
 
@@ -28,18 +28,21 @@ function PatternGrid({ grid, colors }) {
     }
 
     // Faint lines between squares, when the squares are big enough to need them
-    if (cell >= 8) {
-      ctx.strokeStyle = "rgba(0, 0, 0, 0.12)";
-      ctx.lineWidth = 1;
+        // Grid lines: light between squares, darker every 5th stitch and row
+    ctx.lineWidth = 1;
+    for (let x = 0; x <= cols; x++) {
+      ctx.strokeStyle = x % 5 === 0 ? "rgba(0, 0, 0, 0.3)" : "rgba(0, 0, 0, 0.12)";
       ctx.beginPath();
-      for (let x = 0; x <= cols; x++) {
-        ctx.moveTo(LABEL_GAP + x * cell + 0.5, 0);
-        ctx.lineTo(LABEL_GAP + x * cell + 0.5, heightPx);
-      }
-      for (let y = 0; y <= rows; y++) {
-        ctx.moveTo(LABEL_GAP, y * cell + 0.5);
-        ctx.lineTo(LABEL_GAP + cols * cell, y * cell + 0.5);
-      }
+      ctx.moveTo(LABEL_GAP + x * cell + 0.5, 0);
+      ctx.lineTo(LABEL_GAP + x * cell + 0.5, heightPx);
+      ctx.stroke();
+    }
+    for (let y = 0; y <= rows; y++) {
+      // counted from the bottom, so the darker lines line up with the row numbers
+      ctx.strokeStyle = (rows - y) % 5 === 0 ? "rgba(0, 0, 0, 0.3)" : "rgba(0, 0, 0, 0.12)";
+      ctx.beginPath();
+      ctx.moveTo(LABEL_GAP, y * cell + 0.5);
+      ctx.lineTo(LABEL_GAP + cols * cell, y * cell + 0.5);
       ctx.stroke();
     }
 

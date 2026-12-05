@@ -24,7 +24,7 @@ def reduce_colors(image, num_colors):
     """Recolor the image using only num_colors colors."""
     reduced = image.quantize(
         colors=num_colors,
-        method=Image.Quantize.MEDIANCUT,
+        method=Image.Quantize.MAXCOVERAGE,
         dither=Image.Dither.NONE,
     )
     return reduced.convert("RGB")
@@ -77,7 +77,7 @@ def rgb_to_name(rgb):
     # Some colors have their own names when dark or light
     if base == "Orange" and l < 0.4:
         return "Brown"
-    if base == "Yellow" and l < 0.5:
+    if base == "Yellow" and s < 0.45 and l < 0.6:
         return "Olive"
     if base == "Red" and l > 0.7:
         return "Pink"
