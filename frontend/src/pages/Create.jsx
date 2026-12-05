@@ -21,6 +21,8 @@ function Create() {
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState("");
   const [result, setResult] = useState(null);
+  const [pdfLoading, setPdfLoading] = useState(false);
+  const [pdfError, setPdfError] = useState("");
 
   function handleFileChange(event) {
     const chosen = event.target.files[0];
@@ -31,6 +33,7 @@ function Create() {
     setImageSize(null);
     setResult(null);
     setError("");
+    setPdfError("");
   }
 
   function handleImageLoad(event) {
@@ -44,6 +47,7 @@ function Create() {
     if (!file) return;
     setLoading(true);
     setError("");
+    setPdfError("");
 
     const formData = new FormData();
     formData.append("image", file);
@@ -67,6 +71,43 @@ function Create() {
       setResult(null);
     } finally {
       setLoading(false);
+    }
+  }
+
+    async function handleDownloadPdf() {
+    if (!file || !result) return;
+    setPdfLoading(true);
+    setPdfError("");
+
+    // Use the settings the pattern on screen was made with, not the current sliders
+    const formData = new FormData();
+    formData.append("image", file);
+    formData.append("width", String(result.width));
+    formData.append("colors", String(result.requestedColors));
+
+    try {
+      const response = await fetch("/api/pdf", {
+        method: "POST",
+        body: formData,
+      });
+      if (!response.ok) {
+        const data = await response.json().catch(() => ({}));
+        setPdfError(data.error || "Couldn't create the PDF.");
+        return;
+      }
+      const blob = await response.blob();
+      const url = URL.createObjectURL(blob);
+      const link = document.createElement("a");
+      link.href = url;
+      link.download = "bitstitch pattern.pdf";
+      document.body.appendChild(link);
+      link.click();
+      link.remove();
+      URL.revokeObjectURL(url);
+    } catch {
+      setPdfError("Couldn't reach the server. Is the backend running?");
+    } finally {
+      setPdfLoading(false);
     }
   }
 
@@ -169,6 +210,21 @@ function Create() {
                 </p>
               )}
               <PatternGrid grid={result.grid} colors={result.colors} />
+                                    <button
+                type="button"
+                className="button pdf-button"
+                onClick={handleDownloadPdf}
+                disabled={pdfLoading}
+              >
+                {pdfLoading ? "Preparing PDF..." : "Pattern PDF"}
+              </button>
+              <div aria-live="polite">
+                {pdfError && (
+                  <p className="error" role="alert">
+                    {pdfError}
+                  </p>
+                )}
+              </div>
             </>
           ) : (
             <p className="placeholder">
@@ -179,8 +235,6 @@ function Create() {
           )}
         </section>
       </div>
-
-      {result && <pre className="pattern-text">{result.pattern}</pre>}
     </main>
   );
 }

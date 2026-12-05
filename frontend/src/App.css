@@ -278,15 +278,6 @@ button.button:disabled {
   color: #9b2c3a;
 }
 
-.pattern-text {
-  margin-top: 1.5rem;
-  padding: 1rem;
-  overflow-x: auto;
-  white-space: pre-wrap;
-  background: rgba(255, 255, 255, 0.6);
-  border-radius: 12px;
-  font: inherit;
-}
 
 .section-title {
   margin: 2rem 0 0;
@@ -372,4 +363,8 @@ button.button:disabled {
   .create-layout {
     grid-template-columns: 1fr;
   }
+}
+
+.pdf-button {
+  margin-top: 1.25rem;
 }
