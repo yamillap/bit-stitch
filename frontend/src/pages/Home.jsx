@@ -1,6 +1,7 @@
 import { Link } from "react-router-dom";
 import "../App.css";
 import heroArt from "../assets/hero-art.png";
+import logo from "../assets/logo.png";
 
 const FEATURES = [
   {
@@ -22,7 +23,10 @@ function Home() {
     <main className="app">
       <section className="hero">
         <div className="hero-text">
-          <h1>bitStitch!</h1>
+          <h1 className="hero-title">
+            <img src={logo} alt="" className="hero-logo" />
+            bitStitch!
+          </h1>
           <p className="tagline">Turn any picture into a crochet pattern</p>
           <Link to="/create" className="button">
             Get Started

@@ -368,3 +368,33 @@ button.button:disabled {
 .pdf-button {
   margin-top: 1.25rem;
 }
+
+.brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.brand-logo {
+  height: 40px;
+  width: auto;
+  image-rendering: pixelated;
+}
+
+.hero-title {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+
+.hero-logo {
+  height: 80px;
+  width: auto;
+  image-rendering: pixelated;
+}
+
+@media (max-width: 700px) {
+  .hero-logo {
+    height: 40px;
+  }
+}
