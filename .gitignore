@@ -161,7 +161,3 @@ vite.config.ts.timestamp-*
 __pycache__/
 *.pyc
 
-backend/test_image/*_preview.png
-backend/test_image/spiderman.png
-backend/test_image/*_pattern.txt
-backend/test_image/*.pdf
